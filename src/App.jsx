@@ -22,7 +22,6 @@ const App = () => {
   const intervalRef = useRef(null);
   const timerRef = useRef(null);
 
-  // Arrow keys + touch control
   useEffect(() => {
     const handleKey = (e) => {
       if (gameOver || won) return;
@@ -52,7 +51,6 @@ const App = () => {
     };
   }, [carLeft, gameOver, won]);
 
-  // Obstacle movement
   useEffect(() => {
     if (gameOver || won) return;
     intervalRef.current = setInterval(() => {
@@ -68,7 +66,7 @@ const App = () => {
     return () => clearInterval(intervalRef.current);
   }, [obstacleTop, speed, gameOver, won]);
 
-  // Timer & win logic
+
   useEffect(() => {
     if (gameOver || won) return;
     timerRef.current = setInterval(() => {
@@ -86,7 +84,6 @@ const App = () => {
     return () => clearInterval(timerRef.current);
   }, [gameOver, won]);
 
-  // Collision
   useEffect(() => {
     if (
       obstacleTop + 30 >= 370 &&
@@ -104,7 +101,6 @@ const App = () => {
     }
   }, [obstacleTop, obstacleLeft, carLeft]);
 
-  // Restart game
   const restart = () => {
     setCarLeft(125);
     setObstacleTop(0);
@@ -116,7 +112,6 @@ const App = () => {
     setWon(false);
   };
 
-  // Toggle night mode
   const toggleNight = () => setNightMode(!nightMode);
 
   return (
